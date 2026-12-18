@@ -350,7 +350,7 @@ export function Home() {
             <div className="col-12 col-lg-2 mb-3 mb-lg-0">
               <Logo
                 img={logoGif}
-                title={"Watowatch"}
+                title={"Watch Trailers"}
                 onClick={resetToHome}
               ></Logo>
             </div>

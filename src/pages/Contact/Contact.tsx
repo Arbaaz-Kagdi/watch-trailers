@@ -149,7 +149,7 @@ export function Contact() {
           <Link to="/" style={{ textDecoration: "none" }}>
             <Logo
               img={logoGif}
-              title="Watowatch"
+              title="Watch Trailers"
               subtitle="Find a show you may like"
               color="#1a1a1a"
               subtitleColor="#666"

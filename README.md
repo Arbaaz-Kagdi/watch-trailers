@@ -1,4 +1,4 @@
-# Watowatch — TV Show & Movie Advisor
+# Watch Trailers
 
 A React + TypeScript web application for discovering popular TV shows and movies, searching titles with live suggestions, filtering by genre, viewing ratings and US streaming/rent/buy watch providers, and watching trailers or looping background videos.
 
