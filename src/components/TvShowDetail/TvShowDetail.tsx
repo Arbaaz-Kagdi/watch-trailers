@@ -1,4 +1,5 @@
 import s from "./style.module.css";
+import { useEffect, useState } from "react";
 import { StarRating } from "../StarRating/StarRating";
 import { WatchProviders } from "../WatchProviders/WatchProviders";
 import trailerIcon from "../../assets/images/trailer-icon.png";
@@ -28,6 +29,14 @@ export function TvShowDetail({
   const rating = tvShow.vote_average / 2;
   const isAppleDevice = /iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent);
   const displayTitle = tvShow.name || tvShow.title;
+  const [isOverviewExpanded, setIsOverviewExpanded] = useState(false);
+  const overviewWords = tvShow.overview.trim().split(/\s+/).filter(Boolean);
+  const shouldTruncateOverview = overviewWords.length > 15;
+  const truncatedOverview = overviewWords.slice(0, 15).join(" ");
+
+  useEffect(() => {
+    setIsOverviewExpanded(false);
+  }, [tvShow.id]);
 
   return (
     <div>
@@ -35,7 +44,35 @@ export function TvShowDetail({
       <div className={s.rating_container}>
         <StarRating rating={rating}></StarRating>
       </div>
-      <div className={s.overview}>{tvShow.overview}</div>
+      <div className={s.overview}>
+        {shouldTruncateOverview && !isOverviewExpanded ? (
+          <>
+            {truncatedOverview}
+            <button
+              type="button"
+              className={s.overview_toggle}
+              onClick={() => setIsOverviewExpanded(true)}
+              aria-label="View full description"
+            >
+              {"..."}
+            </button>
+          </>
+        ) : (
+          <>
+            {tvShow.overview}
+            {shouldTruncateOverview && (
+              <button
+                type="button"
+                className={s.overview_toggle}
+                onClick={() => setIsOverviewExpanded(false)}
+                aria-label="Show less description"
+              >
+                {"<<<"}
+              </button>
+            )}
+          </>
+        )}
+      </div>
       <div className={s.button_container}>
         <Tooltip message="No trailer available" show={showNoTrailerTooltip}>
           <button className={s.watch_trailer_btn} onClick={onWatchTrailer}>

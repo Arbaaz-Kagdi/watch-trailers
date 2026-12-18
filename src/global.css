@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+html,
+body,
+#root {
+  min-height: 100%;
+  background-color: #000;
+}
+
 body {
   color: white;
   font-family: Maximum Impact;

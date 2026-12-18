@@ -1,6 +1,6 @@
 .title {
   font-weight: 400;
-  font-size: 35px;
+  font-size: 30px;
 }
 
 .rating_container {
@@ -14,11 +14,33 @@
 .overview {
   font-family: Roboto;
   font-weight: 400;
-  font-size: 20px;
-  height: 120px;
+  font-size: 15px;
+  line-height: 20px;
+  max-height: clamp(72px, calc(100vh - 520px), 120px);
   overflow-y: auto;
   margin-top: 10px;
   -webkit-overflow-scrolling: touch;
+}
+
+.overview_toggle {
+  display: inline;
+  vertical-align: baseline;
+  margin-left: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 400;
+  cursor: pointer;
+  line-height: inherit;
+}
+
+.overview_toggle:hover,
+.overview_toggle:focus-visible {
+  color: rgba(255, 255, 255, 0.75);
+  outline: none;
 }
 
 .overview::-webkit-scrollbar {
@@ -110,10 +132,6 @@
 }
 
 @media (max-width: 768px) {
-  .title {
-    font-size: 24px;
-  }
-
   .overview {
     display: none;
   }
