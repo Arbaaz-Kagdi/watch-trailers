@@ -5,11 +5,9 @@
 
 .rating_container {
   display: flex;
+  align-items: center;
   gap: 10px;
 }
-
-/* .rating {
-} */
 
 .overview {
   font-family: Roboto;
@@ -136,3 +134,4 @@
     display: none;
   }
 }
+

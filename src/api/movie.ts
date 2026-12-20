@@ -3,9 +3,14 @@ import { BASE_URL } from "../config";
 import type {
   MediaItem,
   TMDBResponse,
+  CastMember,
   VideoItem,
   WatchProvidersMap,
 } from "../types/media";
+
+interface CreditsResponse {
+  cast: CastMember[];
+}
 
 export class MovieAPI {
   static async fetchPopulars(): Promise<MediaItem[]> {
@@ -34,6 +39,13 @@ export class MovieAPI {
       `${BASE_URL}movie/${movieId}/videos?api_key=${import.meta.env.VITE_API_KEY_PARAM}`
     );
     return response.data.results;
+  }
+
+  static async fetchCast(movieId: number): Promise<CastMember[]> {
+    const response = await axios.get<CreditsResponse>(
+      `${BASE_URL}movie/${movieId}/credits?api_key=${import.meta.env.VITE_API_KEY_PARAM}`
+    );
+    return response.data.cast;
   }
 
   static async fetchWatchProviders(movieId: number): Promise<WatchProvidersMap> {

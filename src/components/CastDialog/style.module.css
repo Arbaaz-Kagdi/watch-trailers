@@ -1,0 +1,195 @@
+.cast_button {
+  padding: 12px 16px;
+  color: white;
+  font-family: Roboto, sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  background-color: rgba(255, 255, 255, 0.15);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 24px;
+  cursor: pointer;
+  transition: all 0.2s;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  backdrop-filter: blur(10px);
+}
+
+.cast_button:hover,
+.cast_button:focus-visible {
+  background-color: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.5);
+  outline: none;
+}
+
+.cast_button:disabled {
+  cursor: wait;
+  opacity: 0.75;
+}
+
+.cast_overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.78);
+  perspective: 1000px;
+}
+
+.cast_overlay_closing {
+  animation: castOverlayFadeOut 350ms ease-in both;
+}
+
+.cast_dialog {
+  width: min(520px, 100%);
+  max-height: min(680px, 100%);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: white;
+  background: rgba(0, 0, 0, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  animation: castFlipIn 450ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  transform-origin: center;
+}
+
+.cast_dialog_closing {
+  animation: castFlipOut 350ms ease-in both;
+}
+
+.cast_dialog_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  background: rgba(0, 0, 0, 0.82);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.cast_dialog_header h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.cast_close_button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: white;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.cast_close_button:hover,
+.cast_close_button:focus-visible {
+  background: rgba(255, 255, 255, 0.22);
+  outline: none;
+}
+
+.cast_close_button svg {
+  fill: #fff;
+}
+
+.cast_list {
+  display: grid;
+  gap: 8px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 14px;
+  list-style: none;
+}
+
+.cast_member {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 96px;
+  padding: 8px;
+  background: rgba(0, 0, 0, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+}
+
+.cast_portrait,
+.cast_portrait_placeholder {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 80px;
+  border-radius: 6px;
+}
+
+.cast_portrait {
+  object-fit: cover;
+}
+
+.cast_portrait_placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 20px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.cast_member_info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.cast_character {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+}
+
+.cast_message {
+  margin: 0;
+  padding: 28px 18px;
+  background: rgba(0, 0, 0, 0.82);
+  text-align: center;
+}
+
+@keyframes castFlipIn {
+  from {
+    opacity: 0;
+    transform: rotateX(-75deg) scale(0.92);
+  }
+
+  to {
+    opacity: 1;
+    transform: rotateX(0) scale(1);
+  }
+}
+
+@keyframes castFlipOut {
+  from {
+    opacity: 1;
+    transform: rotateX(0) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: rotateX(75deg) scale(0.92);
+  }
+}
+
+@keyframes castOverlayFadeOut {
+  to {
+    opacity: 0;
+  }
+}

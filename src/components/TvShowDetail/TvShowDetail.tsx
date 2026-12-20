@@ -5,10 +5,12 @@ import { WatchProviders } from "../WatchProviders/WatchProviders";
 import trailerIcon from "../../assets/images/trailer-icon.png";
 import backgroundVideoIcon from "../../assets/images/background-video-icon.png";
 import { Tooltip } from "../Tooltip/Tooltip";
-import type { MediaItem, WatchProvidersMap } from "../../types/media";
+import { CastDialog } from "../CastDialog/CastDialog";
+import type { MediaItem, MediaMode, WatchProvidersMap } from "../../types/media";
 
 interface TvShowDetailProps {
   tvShow: MediaItem;
+  mode: MediaMode;
   onWatchTrailer: () => void;
   watchProviders: WatchProvidersMap | null;
   backgroundVideoEnabled: boolean;
@@ -19,6 +21,7 @@ interface TvShowDetailProps {
 
 export function TvShowDetail({
   tvShow,
+  mode,
   onWatchTrailer,
   watchProviders,
   backgroundVideoEnabled,
@@ -79,10 +82,6 @@ export function TvShowDetail({
             <img src={trailerIcon} alt="Trailer" className={s.button_icon} />
           </button>
         </Tooltip>
-        <WatchProviders
-          providers={watchProviders}
-          title={displayTitle}
-        ></WatchProviders>
         {!isAppleDevice && (
           <Tooltip
             message="No background video available"
@@ -102,6 +101,11 @@ export function TvShowDetail({
             </label>
           </Tooltip>
         )}
+        <WatchProviders
+          providers={watchProviders}
+          title={displayTitle}
+        ></WatchProviders>
+        <CastDialog mediaId={tvShow.id} mode={mode} title={displayTitle} />
       </div>
     </div>
   );

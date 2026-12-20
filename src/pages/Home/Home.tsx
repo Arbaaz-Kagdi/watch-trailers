@@ -379,6 +379,7 @@ export function Home() {
           {currentTVShow && (
             <TvShowDetail
               tvShow={currentTVShow}
+              mode={currentMode}
               onWatchTrailer={playTrailer}
               watchProviders={watchProviders}
               backgroundVideoEnabled={backgroundVideoEnabled}

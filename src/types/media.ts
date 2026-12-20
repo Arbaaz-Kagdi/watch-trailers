@@ -32,6 +32,13 @@ export interface VideoItem {
   size?: number;
 }
 
+export interface CastMember {
+  id: number;
+  name: string;
+  character: string;
+  profile_path: string | null;
+}
+
 export interface WatchProvider {
   provider_id: number;
   provider_name: string;
