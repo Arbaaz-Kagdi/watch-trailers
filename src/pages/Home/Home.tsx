@@ -16,8 +16,26 @@ import { BackgroundVideo } from "../../components/BackgroundVideo/BackgroundVide
 import type {
   MediaItem,
   MediaMode,
+  VideoItem,
   WatchProvidersMap,
 } from "../../types/media";
+
+function findOfficialYoutubeTrailer(videos: VideoItem[]): VideoItem | undefined {
+  const officialTrailers = videos.filter(
+    (video) =>
+      video.type === "Trailer" &&
+      video.site === "YouTube" &&
+      video.official === true
+  );
+
+  officialTrailers.sort((a, b) => {
+    if (!a.published_at) return 1;
+    if (!b.published_at) return -1;
+    return a.published_at.localeCompare(b.published_at);
+  });
+
+  return officialTrailers[0];
+}
 
 const GENRE_MAP: Record<string, number> = {
   // TV Genres
@@ -172,9 +190,7 @@ export function Home() {
       try {
         const api = currentMode === "tv" ? TVShowAPI : MovieAPI;
         const videos = await api.fetchVideos(currentTVShow.id);
-        const trailer = videos.find(
-          (video) => video.type === "Trailer" && video.site === "YouTube"
-        );
+        const trailer = findOfficialYoutubeTrailer(videos);
         if (trailer) {
           setCurrentTrailerId(trailer.key);
         } else {
@@ -210,9 +226,7 @@ export function Home() {
     try {
       const api = mode === "tv" ? TVShowAPI : MovieAPI;
       const videos = await api.fetchVideos(tvShowId);
-      const trailer = videos.find(
-        (video) => video.type === "Trailer" && video.site === "YouTube"
-      );
+      const trailer = findOfficialYoutubeTrailer(videos);
       if (trailer) {
         setBackgroundVideoId(trailer.key);
       } else {
@@ -232,9 +246,7 @@ export function Home() {
       try {
         const api = currentMode === "tv" ? TVShowAPI : MovieAPI;
         const videos = await api.fetchVideos(currentTVShow.id);
-        const trailer = videos.find(
-          (video) => video.type === "Trailer" && video.site === "YouTube"
-        );
+        const trailer = findOfficialYoutubeTrailer(videos);
 
         if (trailer) {
           // Trailer found, enable background video
