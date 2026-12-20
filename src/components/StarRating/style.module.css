@@ -1,15 +1,15 @@
 .starStyle {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: 8px 0px;
+  gap: 10px;
+  padding: 6px 0px;
   user-select: none;
 }
 
 .starsContainer {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   color: #ffc107; /* Golden yellow */
   filter: drop-shadow(0 0 4px rgba(255, 193, 7, 0.4));
 }

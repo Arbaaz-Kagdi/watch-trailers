@@ -26,7 +26,7 @@ export function TvShowDetail({
   showNoTrailerTooltip,
   showNoVideoTooltip,
 }: TvShowDetailProps) {
-  const rating = tvShow.vote_average / 2;
+  const rating = tvShow.vote_average;
   const isAppleDevice = /iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent);
   const displayTitle = tvShow.name || tvShow.title;
   const [isOverviewExpanded, setIsOverviewExpanded] = useState(false);
