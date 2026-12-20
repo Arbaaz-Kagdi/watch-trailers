@@ -19,7 +19,7 @@ export function TVShowList({ tvShowList, onClickItem }: TVShowListProps) {
 
   return (
     <div>
-      <div className={s.title}>You&apos;ll probably like :</div>
+      <div className={s.title}>Similar</div>
       <div className={s.list} ref={listRef}>
         {tvShowList.map((tvShow) => {
           return (

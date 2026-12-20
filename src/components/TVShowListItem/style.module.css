@@ -1,7 +1,7 @@
 .container {
   cursor: pointer;
   position: relative;
-  width: 300px;
+  width: 240px;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   will-change: transform;
