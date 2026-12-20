@@ -78,8 +78,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   backdrop-filter: blur(10px);
 }
 
@@ -106,8 +106,8 @@
   border: 2px solid rgba(255, 255, 255, 0.3);
   border-radius: 50%;
   transition: all 0.2s;
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   backdrop-filter: blur(10px);
 }
 
@@ -135,4 +135,4 @@
   .overview {
     display: none;
   }
-}
+}
