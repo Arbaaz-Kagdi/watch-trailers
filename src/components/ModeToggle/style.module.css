@@ -28,10 +28,8 @@
     -moz-osx-font-smoothing: grayscale;
 }
 
-@media (hover: hover) and (pointer: fine) {
-    .selector:hover {
-        background-color: rgba(255, 255, 255, 0.2);
-    }
+.selector:hover {
+    background-color: rgba(255, 255, 255, 0.2);
 }
 
 .currentLabel {
@@ -91,12 +89,10 @@
     -moz-osx-font-smoothing: grayscale;
 }
 
-@media (hover: hover) and (pointer: fine) {
-    .option:hover {
-        background-color: transparent;
-        color: white;
-        padding-left: 20px;
-    }
+.option:hover {
+    background-color: transparent;
+    color: white;
+    padding-left: 20px;
 }
 
 .active {
