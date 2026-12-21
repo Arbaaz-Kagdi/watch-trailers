@@ -74,10 +74,6 @@ export function Home() {
   const [currentTVShow, setCurrentTVShow] = useState<MediaItem | undefined>(
     undefined
   );
-  const [displayedBackdropPath, setDisplayedBackdropPath] = useState<
-    string | null
-  >(null);
-  const currentBackdropPath = currentTVShow?.backdrop_path;
   const [recommendationList, setrecommendationList] = useState<MediaItem[]>([]);
   const [currentTrailerId, setCurrentTrailerId] = useState<string | null>(null);
   const [currentMode, setCurrentMode] = useState<MediaMode>("movie");
@@ -306,32 +302,6 @@ export function Home() {
   }, [backgroundVideoEnabled]);
 
   useEffect(() => {
-    if (!currentBackdropPath) {
-      setDisplayedBackdropPath(null);
-      return;
-    }
-
-    let isCurrent = true;
-    const image = new Image();
-    const updateBackdrop = () => {
-      if (isCurrent) {
-        setDisplayedBackdropPath(currentBackdropPath);
-      }
-    };
-
-    image.onload = updateBackdrop;
-    image.onerror = updateBackdrop;
-    image.src = `${BACKDROP_BASE_URL}${currentBackdropPath}`;
-    if (image.complete) updateBackdrop();
-
-    return () => {
-      isCurrent = false;
-      image.onload = null;
-      image.onerror = null;
-    };
-  }, [currentBackdropPath]);
-
-  useEffect(() => {
     setCurrentCategory("All");
     fetchPopularFunc(currentMode);
   }, [currentMode]);
@@ -374,7 +344,7 @@ export function Home() {
       style={{
         background:
           !backgroundVideoEnabled && currentTVShow
-            ? `linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url("${BACKDROP_BASE_URL}${displayedBackdropPath ?? ""}") no-repeat center / cover`
+            ? `linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url("${BACKDROP_BASE_URL}${currentTVShow.backdrop_path ?? ""}") no-repeat center / cover`
             : "transparent",
       }}
     >
