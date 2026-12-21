@@ -29,8 +29,10 @@
     -moz-osx-font-smoothing: grayscale;
 }
 
-.selector:hover {
-    background-color: rgba(255, 255, 255, 0.2);
+@media (hover: hover) and (pointer: fine) {
+    .selector:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+    }
 }
 
 .label {
@@ -97,11 +99,20 @@
     border-radius: 8px;
 }
 
-.option:hover, .active {
+.active {
     background-color: transparent;
     color: white;
     font-weight: bold;
     text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .option:hover {
+        background-color: transparent;
+        color: white;
+        font-weight: bold;
+        text-decoration: none;
+    }
 }
 
 @media (max-width: 768px) {

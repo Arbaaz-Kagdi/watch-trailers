@@ -30,8 +30,10 @@
   transform: translateY(-1px);
 }
 
-.container:hover {
-  background: rgba(255, 255, 255, 0.2);
+@media (hover: hover) and (pointer: fine) {
+  .container:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
 }
 
 .icon {
@@ -116,7 +118,9 @@
   text-overflow: ellipsis;
 }
 
-.dropdownItem:hover {
-  background: rgba(255, 255, 255, 0.2);
-  padding-left: 25px;
+@media (hover: hover) and (pointer: fine) {
+  .dropdownItem:hover {
+    background: rgba(255, 255, 255, 0.2);
+    padding-left: 25px;
+  }
 }
